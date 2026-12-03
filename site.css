@@ -137,3 +137,11 @@ details>.stack {grid-template-columns:1fr}
  @keyframes appear {from {transform:translateY(2px)} to {transform:none}}
 }
 
+.booking-tabs button small {display:block;font-size:.68rem;font-weight:400;line-height:1.2;opacity:.85}
+.booking-tabs button {line-height:1.25;padding:4px 2px}
+.disclosure {margin-top:12px;font-size:.74rem;line-height:1.65;color:var(--muted)}
+.disclosure span {display:block}
+.deal {display:grid;gap:4px;margin-bottom:10px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.deal-benefit {font:700 1.1rem/1.45 var(--serif)}
+.deal-deadline {font-weight:600}
+.deal-faq,.deal-why,.deal small {font-size:.84rem;color:var(--muted)}
