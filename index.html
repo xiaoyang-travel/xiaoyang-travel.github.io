@@ -31,8 +31,8 @@
 <script src="./site.js" defer></script>
 </head>
 <body class="selection"><main class="selection-page">
-<header class="signature"><img src="brand.jpg" width="46" height="46" alt=""><div><h1>小楊的旅遊選物</h1><p>我自己訂房都用 Trip，整理給你</p></div></header>
-<div class="booking-tabs" aria-label="選擇預訂平台" hidden><button type="button" id="tab-trip" aria-controls="offers-trip">Trip.com</button><button type="button" id="tab-klook" aria-controls="offers-klook">Klook</button><button type="button" id="tab-kkday" aria-controls="offers-kkday">KKday</button></div>
+<header class="signature"><img src="brand.jpg" width="46" height="46" alt=""><div><h1>小楊的旅遊選物</h1><p>機票、住宿、門票的訂購入口｜我自己訂房都用 Trip.com</p></div></header>
+<div class="booking-tabs" aria-label="選擇預訂平台" hidden><button type="button" id="tab-trip" aria-controls="offers-trip">Trip.com<small>機票・住宿</small></button><button type="button" id="tab-klook" aria-controls="offers-klook">Klook<small>門票・票券</small></button><button type="button" id="tab-kkday" aria-controls="offers-kkday">KKday<small>一日遊</small></button></div>
 <section class="offers" id="offers-trip" aria-label="Trip.com"><a class="feature-link" href="destinations/" style="--feature:var(--search-stays)"><span><small>Trip.com</small><strong>住宿與交通精選</strong></span></a><div class="services"><a class="service" href="https://www.trip.com/t/s3BnPQgqKX2" data-link="quickFlights" rel="sponsored"><span class="icon-box"><svg aria-hidden="true" viewBox="0 0 24 24"><path transform="rotate(35 12 12)" fill="currentColor" stroke="none" d="M12 1c.9 0 1.5 1.6 1.5 3.4v4.2l8 5.5v1.8l-8-3v5.3l2.6 2.1v1.5L12 20.4l-4.1 1.4v-1.5l2.6-2.1v-5.3l-8 3v-1.8l8-5.5V4.4C10.5 2.6 11.1 1 12 1Z"/></svg></span><span>機票</span></a>
 <a class="service" href="https://www.trip.com/t/gUG3BzhqKX2" data-link="quickHotels" rel="sponsored"><span class="icon-box"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19V6m0 8h18v5m-16-9h4v4m2-6h7q3 0 3 4v2"/></svg></span><span>住宿</span></a>
 <a class="service" href="https://www.trip.com/t/s5GPyQlqKX2" data-link="quickTickets" rel="sponsored"><span class="icon-box"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z M15 8v2m0 3v2"/></svg></span><span>景點門票</span></a>
@@ -50,4 +50,17 @@
 <a class="service" href="https://kkday.tpx.lu/EdTjnDxW" data-link="travelpayouts.ayutthaya" rel="sponsored"><span class="icon-box"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15m6-12v15"/></svg></span><span>泰國大城一日遊</span></a>
 <a class="service" href="https://kkday.tpx.lu/JO8JWync" data-link="travelpayouts.kkdayHome" rel="sponsored"><span class="icon-box"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15m6-12v15"/></svg></span><span>更多景點體驗</span></a></div></section>
 <section class="guide-shelf"><div class="section-heading"><h2>一日遊攻略</h2><a href="itineraries/">全部攻略</a></div><div class="guide-picks"><a class="guide-tile" href="guides/tokyo-subway-day-trip/" style="--scene:var(--tokyo)"><small>東京</small><strong>淺草到銀座</strong></a><a class="guide-tile" href="guides/singapore-gardens-by-the-bay/" style="--scene:var(--singapore)"><small>新加坡</small><strong>濱海灣花園</strong></a><a class="guide-tile" href="guides/nagoya-shirakawago-takayama/" style="--scene:var(--shirakawa)"><small>名古屋出發</small><strong>白川鄉與高山</strong></a><a class="guide-tile" href="guides/hong-kong-disneyland-day-trip/" style="--scene:var(--hongkong)"><small>香港</small><strong>迪士尼一日遊</strong></a></div></section><nav class="explore" aria-label="小楊旅遊指南"><a href="search/">旅遊查詢</a><a href="routes/">目的地</a><a href="winter/">冬季企劃</a><a href="social/">追蹤小楊</a></nav>
+<p class="disclosure">本站部分按鈕是 Trip.com、Klook、KKday 聯盟連結，透過連結預訂，小楊可能獲得分潤，不影響你付的價格。價格、房況與退改規則以點開後的平台頁面為準。<span>頁面更新：<time datetime="2026-12-03">2026-12-03</time></span></p>
+<!-- 限時活動區塊範本（有本人核准的活動與官方工具產生的連結時才啟用；放在 booking-tabs 上方）。
+     順序照範例：好處 → 截止時間（精確到分鐘）→ 疑慮解答 → 門檻與工具 → 為什麼值得 → 按鈕＋揭露。
+     data-until 到期後 site.js 會自動移除整個區塊。
+<section class="deal" data-until="2026-12-31T23:59:00+08:00" aria-label="限時活動">
+  <p class="deal-benefit">好處一句話（例：Trip.com 日本住宿滿額折 NT$500）</p>
+  <p class="deal-deadline">台灣時間 <time datetime="2026-12-31T23:59+08:00">12/31（四）23:59</time> 前</p>
+  <p class="deal-faq">讀者最怕的事先回答（例：折扣在結帳頁自動顯示，不用另外輸入代碼）</p>
+  <p class="deal-why">門檻與為什麼值得（例：限新會員、最低消費多少）</p>
+  <a class="cta" href="#" data-link="site.home_deal" rel="sponsored">到 Trip.com 看活動</a>
+  <small>聯盟連結，透過連結預訂小楊可能獲得分潤。</small>
+</section>
+-->
 </main></body></html>

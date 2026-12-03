@@ -1,4 +1,17 @@
   // 新增 Trip 短鏈前比對官方跳轉的目的地、本人 Allianceid／SID 和預期 trip_sub1。
+  // 追蹤碼方案（2026-12-03，待本人用官方工具產生；這裡只是建議鍵名，值還沒改）：
+  // 現況：quickFlights／quickHotels／quickTickets／quickPackages 同時用在首頁、destinations、search 三處；
+  //       japanEsim 用在首頁與 search，而且帶的是 Threads 貼文的 trip_sub1；
+  //       travelpayouts.* 同一條連結散在首頁、klook、kkday、itineraries、guides。後台看不出哪個位置被點。
+  // 做法：每個位置一條連結，Trip.com 用 trip_sub1、Travelpayouts 用 SubID，名稱就是下面的鍵名。
+  // 換好後改 HTML 的 data-link="site.鍵名"（site.js 已支援「類別.項目」格式），例如：
+  //   site: {
+  //     home_trip_flights: '', home_trip_hotels: '', home_trip_tickets: '', home_trip_packages: '', home_trip_esim: '',
+  //     dest_flights: '', dest_hotels: '', dest_tickets: '', dest_packages: '',
+  //     search_flights: '', search_hotels: '', search_tickets: '', search_packages: '', search_esim: '',
+  //     home_klook_tokyosubway: '', klook_tokyosubway: '', itin_tokyosubway: '', guide_tokyosubway: '',
+  //     ...（完整清單見知識庫 04_分析/分身-網站轉換與追蹤-20261203.md）
+  //   },
   const LINKS = {
     japanEsim: 'https://tw.trip.com/things-to-do/detail/45999298/?Allianceid=11074281&SID=333979549&trip_sub1=threads_x03_japan_esim&trip_sub3=D21579497',
     quickFlights: 'https://www.trip.com/t/s3BnPQgqKX2',
