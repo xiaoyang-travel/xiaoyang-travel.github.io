@@ -1,10 +1,14 @@
 (() => {
   for (const offer of document.querySelectorAll('[data-until]')) {
-    if (Date.now() >= Date.parse(offer.dataset.until)) offer.remove();
+    const expiresAt = Date.parse(offer.dataset.until);
+    if (!Number.isFinite(expiresAt) || Date.now() >= expiresAt) offer.remove();
+    else offer.hidden = false;
   }
   for (const anchor of document.querySelectorAll('[data-link]')) {
     const [category, item] = anchor.dataset.link.split('.');
-    anchor.href = item ? LINKS[category][item] : LINKS[category];
+    const links = typeof LINKS === 'object' ? LINKS : {};
+    const destination = item ? links[category]?.[item] : links[category];
+    if (typeof destination === 'string') anchor.href = destination;
   }
 
 
@@ -42,7 +46,15 @@ if (bookingTabs) {
       tabs[next].focus();
     });
   });
-  selectBookingTab(tabs.find(tab => tab.id === history.state?.bookingTab) || tabs[0]);
+  const tabFromHash = () => tabs.find(tab => '#' + tab.getAttribute('aria-controls') === location.hash);
+  selectBookingTab(tabFromHash() || tabs.find(tab => tab.id === history.state?.bookingTab) || tabs[0]);
   bookingTabs.hidden = false;
+  window.addEventListener('hashchange', () => {
+    const tab = tabFromHash();
+    if (tab) {
+      selectBookingTab(tab);
+      document.getElementById(tab.getAttribute('aria-controls')).scrollIntoView({block: 'start'});
+    }
+  });
 }
 
